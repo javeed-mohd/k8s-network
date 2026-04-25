@@ -1,0 +1,10 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: roboshop
+spec:
+  # Denying all incoming requests including within roboshop namespace
+  podSelector: {}         # All pods in roboshop namespace
+  policyTypes:
+    - Ingress
